@@ -73,5 +73,50 @@ void main() {
         expect(ktSource, contains('rtmps://\$host:\$port\$suffix'));
       },
     );
+
+    test(
+      'RootEncoderLiveStreamService sanitizes RTMP URL logs and enables compatible AAC audio for YouTube Live',
+      () {
+        final serviceFile = File(
+          'android/src/main/kotlin/org/engineering4sport/cm4s/streaming/RootEncoderLiveStreamService.kt',
+        );
+        expect(serviceFile.existsSync(), isTrue);
+        final content = serviceFile.readAsStringSync();
+        expect(content, isNot(contains(r'RTMP connection started: $url')));
+        expect(
+          content,
+          contains(r'RTMP connection started: ${sanitizeForLogs(url)}'),
+        );
+        expect(
+          content,
+          isNot(
+            contains(
+              'forceCodecType(CodecUtil.CodecType.HARDWARE, CodecUtil.CodecType.HARDWARE)',
+            ),
+          ),
+        );
+        expect(
+          content,
+          contains(
+            'forceCodecType(CodecUtil.CodecType.HARDWARE, CodecUtil.CodecType.FIRST_COMPATIBLE_FOUND)',
+          ),
+        );
+      },
+    );
+
+    test(
+      'RootEncoderLiveStreamService guards coroutines and never calls bare getDeclaredField("cameraHandler")',
+      () {
+        final ktSource = File(
+          'android/src/main/kotlin/org/engineering4sport/cm4s/streaming/RootEncoderLiveStreamService.kt',
+        ).readAsStringSync();
+
+        expect(ktSource, contains('CoroutineExceptionHandler'));
+        expect(ktSource, isNot(contains('getDeclaredField("cameraHandler")')));
+        expect(ktSource, contains('findFieldByNameOrType'));
+        expect(ktSource, contains('applyPublicCameraSettings'));
+        expect(ktSource, contains('camera.requestKeyFrame()'));
+      },
+    );
   });
 }
