@@ -1,0 +1,11 @@
+name: cm4s_workspace
+description: CameraMobile4Sport — open-source sport-agnostic mobile broadcast, LAN P2P, and operator UI framework (Engineering4Sport).
+publish_to: none
+
+environment:
+  sdk: ^3.10.8
+
+workspace:
+  - packages/cm4s_core
+  - packages/cm4s_streaming
+  - packages/cm4s_ui_kit

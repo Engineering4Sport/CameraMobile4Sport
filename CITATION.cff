@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use CameraMobile4Sport in your research, club software, or open-source project, please cite it as below."
+title: "CameraMobile4Sport: Sport-Agnostic Mobile Live Production & P2P Framework"
+version: 0.1.0
+date-released: "2026-12-31"
+license: Apache-2.0
+repository-code: "https://github.com/Engineering4Sport/CameraMobile4Sport"
+url: "https://github.com/Engineering4Sport"
+authors:
+  - name: "Engineering4Sport Contributors"
+    alias: "kusojac"
+keywords:
+  - sports-broadcasting
+  - flutter
+  - dart
+  - rtmps
+  - android
+  - open-source
+  - engineering-for-change

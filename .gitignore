@@ -1,0 +1,56 @@
+# Miscellaneous & OS
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Dart / Flutter / Pub Workspaces
+**/doc/api/
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+**/build/
+coverage/
+**/coverage/
+
+# Android / Gradle
+.gradle/
+**/.gradle/
+local.properties
+**/local.properties
+*.hprof
+hs_err_pid*
+
+# Secrets & Credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+key.properties
+*secrets*.json
+*credentials*.json
+**/client_secret*.json
+**/oauth_local*.json
+**/google-services.json
+**/GoogleService-Info.plist

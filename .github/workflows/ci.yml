@@ -1,0 +1,54 @@
+name: CM4S Core CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install workspace dependencies
+        run: flutter pub get
+
+      - name: Verify strict package import boundaries
+        run: |
+          if grep -rnE "package:flutter/|dart:ui" packages/cm4s_core/lib; then
+            echo "ERROR: cm4s_core must remain pure Dart!"
+            exit 1
+          fi
+          if grep -rn "package:volleylive/" packages/; then
+            echo "ERROR: cm4s_* packages must not import app-specific code!"
+            exit 1
+          fi
+          if grep -rnE "package:provider/|package:camera/|package:http/" packages/cm4s_ui_kit/lib; then
+            echo "ERROR: cm4s_ui_kit must remain pure UI!"
+            exit 1
+          fi
+
+      - name: Analyze all packages
+        run: dart analyze packages/cm4s_core packages/cm4s_streaming packages/cm4s_ui_kit
+
+      - name: Test cm4s_core (Pure Dart)
+        working-directory: packages/cm4s_core
+        run: dart test
+
+      - name: Test cm4s_streaming (including security guard)
+        working-directory: packages/cm4s_streaming
+        run: flutter test
+
+      - name: Test cm4s_ui_kit
+        working-directory: packages/cm4s_ui_kit
+        run: flutter test
