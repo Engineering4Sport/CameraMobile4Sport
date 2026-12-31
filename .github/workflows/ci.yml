@@ -25,15 +25,15 @@ jobs:
 
       - name: Verify strict package import boundaries
         run: |
-          if grep -rnE "package:flutter/|dart:ui" packages/cm4s_core/lib; then
+          if grep -rnE "^[[:space:]]*(import|export)[[:space:]]+['\"](package:flutter/|dart:ui)" packages/cm4s_core/lib; then
             echo "ERROR: cm4s_core must remain pure Dart!"
             exit 1
           fi
-          if grep -rn "package:volleylive/" packages/; then
+          if grep -rnE "^[[:space:]]*(import|export)[[:space:]]+['\"]package:volleylive/" packages/; then
             echo "ERROR: cm4s_* packages must not import app-specific code!"
             exit 1
           fi
-          if grep -rnE "package:provider/|package:camera/|package:http/" packages/cm4s_ui_kit/lib; then
+          if grep -rnE "^[[:space:]]*(import|export)[[:space:]]+['\"](package:provider/|package:camera/|package:http/)" packages/cm4s_ui_kit/lib; then
             echo "ERROR: cm4s_ui_kit must remain pure UI!"
             exit 1
           fi
