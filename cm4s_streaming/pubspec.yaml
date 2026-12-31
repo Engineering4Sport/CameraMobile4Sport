@@ -1,0 +1,38 @@
+name: cm4s_streaming
+description: Sport-agnostic camera, RTMP/RTMPS hardware streaming bridge, LAN WebSocket P2P, YouTube Live OAuth 2.0 + PKCE, and MP4 recording layer for CameraMobile4Sport (Engineering4Sport).
+version: 0.1.0
+publish_to: 'none'
+resolution: workspace
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cm4s_core: ^0.1.0
+  camera: ^0.12.0+2
+  crypto: ^3.0.7
+  ffmpeg_kit_flutter_new: ^4.6.2
+  flutter_appauth: ^12.1.0
+  flutter_secure_storage: ^11.2.0
+  http: ^1.3.0
+  intl: ^0.20.3
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.5
+  uuid: ^4.6.0
+  wakelock_plus: ^1.2.8
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: org.engineering4sport.cm4s.streaming
+        pluginClass: Cm4sStreamingPlugin

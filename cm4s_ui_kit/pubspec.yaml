@@ -1,0 +1,18 @@
+name: cm4s_ui_kit
+description: Sport-agnostic high-contrast Portrait/Landscape operator UI components and design tokens for CameraMobile4Sport (Engineering4Sport).
+version: 0.1.0
+publish_to: 'none'
+resolution: workspace
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cm4s_core: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

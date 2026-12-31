@@ -1,0 +1,12 @@
+name: cm4s_core
+description: Pure Dart core contracts, models, security sanitizers, pairing, and P2P protocol for the CameraMobile4Sport framework (Engineering4Sport).
+version: 0.1.0
+publish_to: 'none'
+resolution: workspace
+
+environment:
+  sdk: ^3.10.8
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
