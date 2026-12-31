@@ -41,17 +41,20 @@ dependencies:
     git:
       url: https://github.com/Engineering4Sport/CameraMobile4Sport.git
       path: packages/cm4s_core
-      ref: v0.1.0
+      tag_pattern: 'v{{version}}'
+    version: ^0.1.0
   cm4s_streaming:
     git:
       url: https://github.com/Engineering4Sport/CameraMobile4Sport.git
       path: packages/cm4s_streaming
-      ref: v0.1.0
+      tag_pattern: 'v{{version}}'
+    version: ^0.1.0
   cm4s_ui_kit:
     git:
       url: https://github.com/Engineering4Sport/CameraMobile4Sport.git
       path: packages/cm4s_ui_kit
-      ref: v0.1.0
+      tag_pattern: 'v{{version}}'
+    version: ^0.1.0
 ```
 
 Configure app-specific namespaces once at startup before accessing channels or OAuth:

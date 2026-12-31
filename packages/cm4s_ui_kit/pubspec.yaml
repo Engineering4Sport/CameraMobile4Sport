@@ -11,7 +11,11 @@ dependencies:
   flutter:
     sdk: flutter
   cm4s_core:
-    path: ../cm4s_core
+    git:
+      url: https://github.com/Engineering4Sport/CameraMobile4Sport.git
+      path: packages/cm4s_core
+      tag_pattern: 'v{{version}}'
+    version: ^0.1.0
 
 dev_dependencies:
   flutter_test:
